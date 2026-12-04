@@ -222,7 +222,7 @@ The app checks every course against the library's list before adding it. Your pr
 
 | | Course | Lessons | Reading time |
 |---|---|---|---|
-|  | [كورس Learn Git & GitHub - Elzero Web School](https://mahmoudyosrimahmoud13.github.io/inpace-library/c/git-github.html) | 20 | حوالي 5 ساعة |
+| <img src="courses/git-github/files/cover.jpg" width="160" alt=""> | [كورس Learn Git & GitHub - Elzero Web School](https://mahmoudyosrimahmoud13.github.io/inpace-library/c/git-github.html) | 20 | حوالي ٥ ساعات |
 
 **Systems programming, data science and electronics** (new, in English and Arabic): *C from zero*, *x86-64 assembly*,
 *C++* and *Advanced C++*, *Rust* and *Advanced Rust*, *Data science for beginners*, and an electronics path from
