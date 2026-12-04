@@ -10,6 +10,7 @@ permissions:
   contents: read
   pages: write
   id-token: write
+  actions: read     # to see when GitHub lists the uploaded site (the wait step below)
 
 concurrency:
   group: pages
@@ -42,6 +43,20 @@ jobs:
         with:
           path: _site
           name: github-pages-${{ github.run_attempt }}
+      # GitHub can take a while to list a freshly uploaded site, and deploy-pages looks only once ("No artifacts named
+      # github-pages-N were found"). Wait until it's listed (up to 5 minutes), then deploy.
+      - name: Wait until GitHub lists the uploaded site
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WANT: github-pages-${{ github.run_attempt }}
+        run: |
+          for i in $(seq 1 30); do
+            n=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?per_page=100" \
+                --jq "[.artifacts[] | select(.name == \"$WANT\")] | length" || echo 0)
+            if [ "$n" -ge 1 ]; then echo "Listed after $((i * 10 - 10)) seconds"; exit 0; fi
+            sleep 10
+          done
+          echo "Still not listed after 5 minutes; trying the deploy anyway"
       - id: deploy
         uses: actions/deploy-pages@v4
         with:
