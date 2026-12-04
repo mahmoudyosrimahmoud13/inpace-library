@@ -797,3 +797,11 @@ courses:
     title: لوحة<br>MCU خاصة بك
     sub: لوحة ATmega328P من الدائرة الأساسية حتى البرمجة والتشغيل، وتنتهي بلوحة sensor
     tags: [10 دروس, 25 سؤالًا]
+
+  hermes-data-mining:
+    theme: forest
+    art: hermes-data-mining.svg
+    chip: Intermediate · 13 days
+    title: Hermes:<br>data mining
+    sub: Pick winning products with classification, clustering and association rules
+    tags: [44 lessons, 9 projects, 56 quiz questions]

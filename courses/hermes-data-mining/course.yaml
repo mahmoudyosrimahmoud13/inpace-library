@@ -1,0 +1,524 @@
+id: hermes-data-mining
+title: 'Hermes: data mining for product research'
+version: 1
+language: en
+description: 'Data mining from start to finish, taught by building Hermes, a product research tool that watches thousands
+  of products and picks a short list worth selling. Data and its quality, preprocessing and similarity; classification with
+  decision trees, nearest neighbours, naive Bayes, the perceptron, logistic regression, SVMs, ensembles and neural networks;
+  overfitting and evaluation; rare classes with precision, recall, ROC and PR curves; clustering with k-means, hierarchical
+  methods and DBSCAN; and association rules with Apriori and lift. Every lesson sits next to its original slides, and nine
+  Python projects build Hermes step by step on 4,000 products and 15,000 orders, ending with a real shortlist told as a story.
+  Every output shown is real. Plan: 13 days, about 1.5 hours a day.'
+image: cover.jpg
+downloads:
+- title: 'Introduction to Data Mining (2nd ed.): the book''s slides and free sample chapters'
+  url: https://www-users.cse.umn.edu/~kumar001/dmbook/index.php
+modules:
+- id: m1
+  title: 'Day 1: Data, and what Hermes collects'
+  lessons:
+  - id: m1-l1
+    title: Start here
+    file: lessons/m1-l1.md
+    minutes: 10
+  - id: m1-l2
+    title: Attributes and data sets
+    file: lessons/m1-l2.md
+    minutes: 30
+    media: 01-data.pdf#pages=1-16
+  - id: m1-l3
+    title: Data quality
+    file: lessons/m1-l3.md
+    minutes: 20
+    media: 01-data.pdf#pages=17-19
+  - id: m1-l4
+    title: 'Project 1: know your data'
+    file: lessons/m1-l4.md
+    minutes: 25
+    media: lab/p1_know_your_data.py
+  requires:
+  - id: m1-practical
+    type: practical
+    prompt: 'Design Hermes'' product profile: list 15 attributes Hermes should collect for each product. For each one give
+      its type (nominal, ordinal, interval, ratio), where the data would come from, and one way it could be wrong. Upload
+      the table.'
+  - id: m1-explain
+    type: explain
+    prompt: Products with no reviews have no rating. Explain why this missing value isn't random, what dropping those rows
+      would do to Hermes, and what you'd do instead.
+    min_words: 60
+  - id: m1-quiz
+    type: quiz
+    questions:
+    - q1
+    - q2
+    - q3
+    - q4
+    pass: 70
+- id: m2
+  title: 'Day 2: Preparing data and measuring similarity'
+  lessons:
+  - id: m2-l1
+    title: Preprocessing
+    file: lessons/m2-l1.md
+    minutes: 30
+    media: 01-data.pdf#pages=20-33
+  - id: m2-l2
+    title: Similarity and distance
+    file: lessons/m2-l2.md
+    minutes: 30
+    media: 01-data.pdf#pages=34-49
+  - id: m2-l3
+    title: Correlation, mutual information and kernels
+    file: lessons/m2-l3.md
+    minutes: 25
+    media: 01-data.pdf#pages=50-62
+  - id: m2-l4
+    title: 'Project 2: prepare and compare'
+    file: lessons/m2-l4.md
+    minutes: 30
+    media: lab/p2_prepare_and_compare.py
+  requires:
+  - id: m2-practical
+    type: practical
+    prompt: 'By hand: two products have standardized features x = (1, 0, 2, -1) and y = (2, 1, 1, 0), and two baskets are
+      {stove, fuel, pot} and {stove, headlamp}. Compute the Euclidean, Manhattan and cosine similarity of x and y, and the
+      Jaccard similarity of the baskets. Then run Project 2 for a different product and upload your working and the output.'
+  - id: m2-explain
+    type: explain
+    prompt: Why must Hermes standardize its features before computing Euclidean distances? Use price and margin as your example,
+      and say when cosine similarity would be a better choice.
+    min_words: 60
+  - id: m2-quiz
+    type: quiz
+    questions:
+    - q5
+    - q6
+    - q7
+    - q8
+    pass: 70
+- id: m3
+  title: 'Day 3: Classification and decision trees'
+  lessons:
+  - id: m3-l1
+    title: The classification framework
+    file: lessons/m3-l1.md
+    minutes: 20
+    media: 02-classification-basics.pdf#pages=1-13
+  - id: m3-l2
+    title: Building a decision tree
+    file: lessons/m3-l2.md
+    minutes: 35
+    media: 02-classification-basics.pdf#pages=14-30
+  - id: m3-l3
+    title: Gain ratio, and what trees are good at
+    file: lessons/m3-l3.md
+    minutes: 30
+    media: 02-classification-basics.pdf#pages=31-52
+  requires:
+  - id: m3-practical
+    type: practical
+    prompt: 'Here are 10 products: growth high/low and market open/crowded with their outcome: (high, open, W), (high, open,
+      W), (high, crowded, -), (high, open, -), (low, open, -), (low, crowded, -), (low, crowded, -), (high, crowded, W), (low,
+      open, -), (low, crowded, -). Compute the Gini impurity of the parent, of a split on growth, and of a split on market,
+      and say which split a tree picks. Upload your working.'
+  - id: m3-explain
+    type: explain
+    prompt: Explain why splitting on product id gives the 'best' impurity and the worst tree, and how the gain ratio fixes
+      it.
+    min_words: 60
+  - id: m3-quiz
+    type: quiz
+    questions:
+    - q9
+    - q10
+    - q11
+    - q12
+    pass: 70
+- id: m4
+  title: 'Day 4: Overfitting and model evaluation'
+  lessons:
+  - id: m4-l1
+    title: Overfitting and model selection
+    file: lessons/m4-l1.md
+    minutes: 30
+    media: 02-classification-basics.pdf#pages=53-66
+  - id: m4-l2
+    title: 'Model evaluation: holdout, cross-validation, grid search'
+    file: lessons/m4-l2.md
+    minutes: 30
+    media: 02-classification-basics.pdf#pages=67-81
+  - id: m4-l3
+    title: 'Project 3: a tree that spots winners'
+    file: lessons/m4-l3.md
+    minutes: 35
+    media: lab/p3_decision_tree.py
+  requires:
+  - id: m4-practical
+    type: practical
+    prompt: Run Project 3. Then add 'ccp_alpha' to the grid search and plot (or tabulate) training and test AUC for max_depth
+      1 to 20. Mark where overfitting starts. Upload the code and the plot or table.
+  - id: m4-explain
+    type: explain
+    prompt: 'Explain nested cross-validation: what goes wrong if you use the same folds to choose hyperparameters and to report
+      performance, and how the nested version fixes it.'
+    min_words: 60
+  - id: m4-quiz
+    type: quiz
+    questions:
+    - q13
+    - q14
+    - q15
+    - q16
+    pass: 70
+- id: m5
+  title: 'Day 5: Nearest neighbours and naive Bayes'
+  lessons:
+  - id: m5-l1
+    title: k-nearest neighbours
+    file: lessons/m5-l1.md
+    minutes: 25
+    media: 03-knn-naive-bayes.pdf#pages=1-12
+  - id: m5-l2
+    title: Probability and Bayes' theorem
+    file: lessons/m5-l2.md
+    minutes: 25
+    media: 03-knn-naive-bayes.pdf#pages=13-24
+  - id: m5-l3
+    title: Naive Bayes
+    file: lessons/m5-l3.md
+    minutes: 30
+    media: 03-knn-naive-bayes.pdf#pages=25-41
+  requires:
+  - id: m5-practical
+    type: practical
+    prompt: 'By hand: 20 training products, 4 winners. Among winners, 3 have high growth and 3 an open market; among the 16
+      others, 4 have high growth and 6 an open market. Compute P(winner | high growth, open market) with naive Bayes, with
+      and without the Laplace estimate (2 values per attribute). Upload your working.'
+  - id: m5-explain
+    type: explain
+    prompt: Naive Bayes ranked Hermes' products well (AUC 0.861) but gave 0.46 where the real share was 0.56. Explain why
+      its probabilities are off even when its ranking is good.
+    min_words: 60
+  - id: m5-quiz
+    type: quiz
+    questions:
+    - q17
+    - q18
+    - q19
+    - q20
+    pass: 70
+- id: m6
+  title: 'Day 6: Perceptron, logistic regression and SVMs'
+  lessons:
+  - id: m6-l1
+    title: The perceptron
+    file: lessons/m6-l1.md
+    minutes: 20
+    media: 04-perceptron-logistic-svm.pdf#pages=1-13
+  - id: m6-l2
+    title: Logistic regression
+    file: lessons/m6-l2.md
+    minutes: 25
+    media: 04-perceptron-logistic-svm.pdf#pages=14-24
+  - id: m6-l3
+    title: Support vector machines
+    file: lessons/m6-l3.md
+    minutes: 35
+    media: 04-perceptron-logistic-svm.pdf#pages=25-44
+  requires:
+  - id: m6-practical
+    type: practical
+    prompt: 'By hand: run the perceptron (learning rate 1, starting at w = (0, 0), b = 0) on four points: (2, 1) → +1, (1,
+      3) → +1, (−1, −1) → −1, (−2, 1) → −1. Go through them in order until a full pass makes no update. Write every update
+      and draw the final boundary. Upload it.'
+  - id: m6-explain
+    type: explain
+    prompt: 'Compare the hinge loss (SVM) and the log loss (logistic regression): what each does with a point far on the right
+      side of the boundary, and which one Hermes should use when it needs to show a probability to a person.'
+    min_words: 60
+  - id: m6-quiz
+    type: quiz
+    questions:
+    - q21
+    - q22
+    - q23
+    - q24
+    pass: 70
+- id: m7
+  title: 'Day 7: Bias, variance, regularization and ensembles'
+  lessons:
+  - id: m7-l1
+    title: Bias, variance and regularization
+    file: lessons/m7-l1.md
+    minutes: 30
+    media: 05-bias-variance-ensembles.pdf#pages=1-15
+  - id: m7-l2
+    title: 'Ensembles: bagging and boosting'
+    file: lessons/m7-l2.md
+    minutes: 30
+    media: 05-bias-variance-ensembles.pdf#pages=16-33
+  - id: m7-l3
+    title: 'Project 4: the bake-off'
+    file: lessons/m7-l3.md
+    minutes: 35
+    media: lab/p4_bakeoff.py
+  requires:
+  - id: m7-practical
+    type: practical
+    prompt: Run Project 4, then add gradient boosting (GradientBoostingClassifier) and a random forest with max_depth = 8
+      to the bake-off. Upload the table and three sentences on which model Hermes should use and why.
+  - id: m7-explain
+    type: explain
+    prompt: Bagging and the random forest score a perfect 1.000 AUC on their training folds and 0.84-0.87 on held-out ones.
+      Explain this with bias and variance, and why it isn't a reason to throw them away.
+    min_words: 60
+  - id: m7-quiz
+    type: quiz
+    questions:
+    - q25
+    - q26
+    - q27
+    - q28
+    pass: 70
+- id: m8
+  title: 'Day 8: Neural networks'
+  lessons:
+  - id: m8-l1
+    title: Multi-layer networks and backpropagation
+    file: lessons/m8-l1.md
+    minutes: 35
+    media: 06-neural-networks.pdf#pages=1-18
+  - id: m8-l2
+    title: 'Deep learning: what made it work'
+    file: lessons/m8-l2.md
+    minutes: 30
+    media: 06-neural-networks.pdf#pages=19-36
+  - id: m8-l3
+    title: 'Project 5: a neural network'
+    file: lessons/m8-l3.md
+    minutes: 30
+    media: lab/p5_neural_net.py
+  - id: m8-l4
+    title: 'Class notes: neural networks'
+    file: lessons/m8-l4.md
+    minutes: 10
+    media: 10-neural-network-notes.pdf
+    optional: true
+  requires:
+  - id: m8-practical
+    type: practical
+    prompt: Extend Project 5's from-scratch network to two hidden layers. Check one gradient numerically ((L(w + 1e-5) − L(w
+      − 1e-5)) / 2e-5) against your backpropagation value. Upload the code and the two numbers.
+  - id: m8-explain
+    type: explain
+    prompt: 'Explain dropout to someone who knows bagging: what happens during training, what happens at test time, and why
+      it reduces overfitting.'
+    min_words: 60
+  - id: m8-quiz
+    type: quiz
+    questions:
+    - q29
+    - q30
+    - q31
+    - q32
+    pass: 70
+- id: m9
+  title: 'Day 9: Rare winners: class imbalance and better measures'
+  lessons:
+  - id: m9-l1
+    title: The class imbalance problem
+    file: lessons/m9-l1.md
+    minutes: 20
+    media: 07-class-imbalance.pdf#pages=1-7
+  - id: m9-l2
+    title: Precision, recall, F1, ROC and PR curves
+    file: lessons/m9-l2.md
+    minutes: 35
+    media: 07-class-imbalance.pdf#pages=8-26
+  - id: m9-l3
+    title: 'Project 6: winners are rare'
+    file: lessons/m9-l3.md
+    minutes: 30
+    media: lab/p6_imbalance.py
+  requires:
+  - id: m9-practical
+    type: practical
+    prompt: 'Run Project 6. Then set costs: a missed winner costs $2,000, a false alarm $150. Find the threshold that minimizes
+      the total cost on the cross-validated training scores, and report its precision, recall and cost on the test set. Upload
+      the code and results.'
+  - id: m9-explain
+    type: explain
+    prompt: Hermes only ever shows a top-10 list. Explain which measure should choose its model (accuracy, ROC AUC, PR AUC
+      or precision at 10) and why the others can mislead.
+    min_words: 60
+  - id: m9-quiz
+    type: quiz
+    questions:
+    - q33
+    - q34
+    - q35
+    - q36
+    pass: 70
+- id: m10
+  title: 'Day 10: Clustering with k-means and hierarchies'
+  lessons:
+  - id: m10-l1
+    title: What clustering is
+    file: lessons/m10-l1.md
+    minutes: 20
+    media: 08-clustering.pdf#pages=1-15
+  - id: m10-l2
+    title: K-means
+    file: lessons/m10-l2.md
+    minutes: 35
+    media: 08-clustering.pdf#pages=16-42
+  - id: m10-l3
+    title: Hierarchical clustering
+    file: lessons/m10-l3.md
+    minutes: 30
+    media: 08-clustering.pdf#pages=43-70
+  requires:
+  - id: m10-practical
+    type: practical
+    prompt: 'By hand: cluster the points (1, 1), (1.5, 2), (3, 4), (5, 7), (3.5, 5), (4.5, 5) with k-means, k = 2, starting
+      centroids (1, 1) and (5, 7). Do iterations until nothing changes, and give the final SSE. Then run single-link and complete-link
+      hierarchical clustering on the same points and draw both dendrograms. Upload your working.'
+  - id: m10-explain
+    type: explain
+    prompt: Hermes' products form one continuous blob, yet k-means cuts it into 4 niches. Explain why k-means always returns
+      clusters, and what would convince you the niches are useful anyway.
+    min_words: 60
+  - id: m10-quiz
+    type: quiz
+    questions:
+    - q37
+    - q38
+    - q39
+    - q40
+    pass: 70
+- id: m11
+  title: 'Day 11: DBSCAN and judging clusters'
+  lessons:
+  - id: m11-l1
+    title: DBSCAN
+    file: lessons/m11-l1.md
+    minutes: 25
+    media: 08-clustering.pdf#pages=71-82
+  - id: m11-l2
+    title: Judging a clustering
+    file: lessons/m11-l2.md
+    minutes: 30
+    media: 08-clustering.pdf#pages=83-108
+  - id: m11-l3
+    title: 'Project 7: market niches'
+    file: lessons/m11-l3.md
+    minutes: 30
+    media: lab/p7_niches.py
+  requires:
+  - id: m11-practical
+    type: practical
+    prompt: Run Project 7. Then compute the silhouette for k = 4 on a version of the data where every column is shuffled independently
+      (random data with the same spread). Compare it with 0.14 and write what it means for Hermes' niches. Upload the code
+      and your conclusion.
+  - id: m11-explain
+    type: explain
+    prompt: DBSCAN found one cluster in Hermes' data, but its noise points were 19% winners. Explain what DBSCAN's noise is
+      and why Hermes should look at it as a second lead list.
+    min_words: 60
+  - id: m11-quiz
+    type: quiz
+    questions:
+    - q41
+    - q42
+    - q43
+    - q44
+    pass: 70
+- id: m12
+  title: 'Day 12: Association rules and bundles'
+  lessons:
+  - id: m12-l1
+    title: Itemsets, support and confidence
+    file: lessons/m12-l1.md
+    minutes: 20
+    media: 09-association-rules.pdf#pages=1-14
+  - id: m12-l2
+    title: Apriori
+    file: lessons/m12-l2.md
+    minutes: 35
+    media: 09-association-rules.pdf#pages=15-39
+  - id: m12-l3
+    title: Rules, compact itemsets and FP-growth
+    file: lessons/m12-l3.md
+    minutes: 30
+    media: 09-association-rules.pdf#pages=40-68
+  - id: m12-l4
+    title: Is the rule interesting? Lift and friends
+    file: lessons/m12-l4.md
+    minutes: 25
+    media: 09-association-rules.pdf#pages=69-83
+  - id: m12-l5
+    title: 'Project 8: bundles from orders'
+    file: lessons/m12-l5.md
+    minutes: 25
+    media: lab/p8_bundles.py
+  requires:
+  - id: m12-practical
+    type: practical
+    prompt: 'By hand: 8 orders: {stove, fuel, pot}, {stove, fuel}, {headlamp, batteries}, {stove, fuel, headlamp}, {headlamp,
+      batteries, poles}, {poles, bottle}, {stove, pot}, {headlamp, batteries, bottle}. Run Apriori with minsup = 25% (2 orders):
+      list the candidates and frequent itemsets at each level, then the rules with confidence ≥ 70% and their lift. Upload
+      your working.'
+  - id: m12-explain
+    type: explain
+    prompt: 45% of all orders contain a water bottle. Explain why '{kettlebell} → {water bottle}' with confidence 0.38 is
+      useless, which measure shows it, and what Hermes would get wrong by trusting confidence alone.
+    min_words: 60
+  - id: m12-quiz
+    type: quiz
+    questions:
+    - q45
+    - q46
+    - q47
+    - q48
+    pass: 70
+- id: m13
+  title: 'Day 13: Hermes, end to end'
+  lessons:
+  - id: m13-l1
+    title: 'Project 9: the Hermes shortlist'
+    file: lessons/m13-l1.md
+    minutes: 40
+    media: lab/p9_hermes_shortlist.py
+  - id: m13-l2
+    title: From course to tool
+    file: lessons/m13-l2.md
+    minutes: 20
+  - id: m13-l3
+    title: 'Review: the whole course on one page'
+    file: lessons/m13-l3.md
+    minutes: 25
+  requires:
+  - id: m13-practical
+    type: practical
+    prompt: 'Write Hermes'' design note (one or two pages): which data it collects each week, the features, the model and
+      how you''ll test it over time (train on older months, test on newer), the rules a person sets, how picks are spread,
+      and what the final story for each product looks like. Use at least five ideas from this course and name the day each
+      comes from. Upload it.'
+  - id: m13-explain
+    type: explain
+    prompt: 'Take Project 9''s camping stove pick. Write its story for a business partner in your own words: what to sell,
+      why now, what the numbers say, what to bundle, and what you''d check by hand before buying stock.'
+    min_words: 60
+  - id: m13-quiz
+    type: quiz
+    questions:
+    - q49
+    - q50
+    - q51
+    - q52
+    - q53
+    - q54
+    - q55
+    - q56
+    pass: 70

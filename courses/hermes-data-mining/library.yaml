@@ -1,0 +1,17 @@
+official: true
+author: inPace
+license: CC-BY-4.0
+tags:
+- data mining
+- machine learning
+- classification
+- clustering
+- association rules
+- python
+- e-commerce
+- projects
+- intermediate
+updated: '2026-12-04'
+credit: 'Slides: the course''s data mining lecture deck, following Introduction to Data Mining (2nd ed.) by Tan, Steinbach,
+  Karpatne and Kumar. Lessons, the Hermes lab, questions and tasks: inPace.'
+section: ai-ml

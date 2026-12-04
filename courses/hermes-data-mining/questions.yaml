@@ -1,0 +1,560 @@
+q1:
+  text: Which attributes are ordinal?
+  show: 4
+  options:
+    o3967a0: Product category
+    o80c74a: 'Size tier: small, medium, large, bulky'
+    o60dcdb: A listing quality score from 1 to 10 given by a reviewer
+    oa55a51: Product id
+    o17414c: Number of sellers
+    o38d366: Price in dollars
+q2:
+  text: Which attributes are ratio attributes?
+  show: 4
+  options:
+    o54ef6c: Number of reviews
+    ofea5f3: Product category
+    o039c35: Passed the claims check (yes/no)
+    oe13ac3: Price
+    oe25986: Size tier
+    oe5e29b: Rating from 1 to 5 stars
+q3:
+  text: A product's rating is missing because it has no reviews yet. Which are good ways to handle it?
+  show: 4
+  options:
+    o275f2b: Treat 'no rating yet' as information the model can use
+    o7270ce: Copy the rating of a random product
+    oe33861: Delete the product
+    ofb3be6: Fill it with the median and add a has_rating flag
+    o8f39a4: 'Ignore it: missing values never matter'
+    of3fded: Fill it with 5 stars
+q4:
+  text: Project 1 found a $3,927 daypack. What's the right reading?
+  show: 4
+  options:
+    o2cd1f1: 'Probably a typo: cents entered as dollars'
+    o98b95d: Prices can't be checked
+    o0fb578: Fine, outliers never affect distances
+    o422a8f: Delete every product over $100
+    o58b6bc: Compare each price with its own product type's median
+    o8331df: A premium product to put first on the shortlist
+q5:
+  text: Why use equal-frequency bins for price instead of equal-width bins?
+  show: 4
+  options:
+    o514446: It removes the need to clean data
+    obd73e5: Skewed data puts almost everything in the first equal-width bin
+    o786c49: Every bin ends up with enough products to say something
+    o4e485a: Equal-width bins are always wrong
+    oc72b3c: It makes prices exact
+    oea7b61: Equal-frequency bins have equal widths too
+q6:
+  text: When is Jaccard better than simple matching (SMC)?
+  show: 4
+  options:
+    odd21ed: When 1s are rare and meaningful
+    oacd354: When every attribute is equally likely to be 0 or 1
+    od215fd: 'Never: they always agree'
+    o1125d1: When you want shared absences to count
+    o54ca61: When the data is continuous
+    o24cb04: For sparse binary data like baskets, where shared 0s mean nothing
+q7:
+  text: Price has correlation +0.004 with being a winner. What can you conclude?
+  show: 4
+  options:
+    oa98e1e: There may still be a non-linear one (and there is, by price band)
+    o534f43: Price is unrelated to winning in every way
+    o7d096e: Correlation proves independence
+    oca7627: Price causes winning
+    o6c851d: Price should be deleted
+    oee9c00: There's no linear relationship
+q8:
+  text: Which statements about PCA in Project 2 are true?
+  show: 4
+  options:
+    of3903f: Two components keep only about 30% of the variance
+    o38de9d: Its first component is mostly the three ad-growth signals
+    o40df52: It always keeps 100% of the variance in 2 components
+    o9cc05e: It works best on unscaled data
+    of21075: It removes outliers
+    o2379d1: It needs the class labels
+q9:
+  text: What's the Gini impurity of a node with 50% winners, and of a pure node?
+  show: 4
+  options:
+    o586921: 0.25 for the 50/50 node
+    oc988b4: 0.5 for the 50/50 node
+    o1357a5: 0.5 for the pure node
+    ofe67c1: 1 for the pure node
+    o9ec6e8: 1 for the 50/50 node
+    o11f6a9: 0 for the pure node
+q10:
+  text: Why is Hunt's algorithm called greedy?
+  show: 4
+  options:
+    ode044e: Its splits are never revised later
+    ofd0892: It tries every possible tree
+    o41d8a4: It always finds the best possible tree
+    od97156: It uses all the memory available
+    o2b468e: It picks the best split at each node without looking ahead
+    o50f913: It only splits on the first attribute
+q11:
+  text: How do you split a continuous attribute efficiently?
+  show: 4
+  options:
+    o7fcb72: Compute the Gini from scratch for each threshold, O(N²)
+    o324057: Convert it to text first
+    o0d6205: Update the class counts on each side in one pass
+    o2a8906: Sort its values and try midpoints between neighbours
+    oa05085: Try every possible real number
+    oc039e5: Always split at the mean
+q12:
+  text: Which are real characteristics of decision trees?
+  show: 4
+  options:
+    ob1586d: They need standardized features
+    o99e8a8: They can't handle categorical attributes
+    o3aaa4e: Their boundaries are made of axis-parallel (rectilinear) splits
+    oe97c1b: They're slow to apply to new data
+    odc2999: They can capture interactions such as 'TikTok matters only for cheap products'
+    o298ca2: They always find the global optimum
+q13:
+  text: A tree has 0% training error and the worst test error. What's happening?
+  show: 4
+  options:
+    oa4853d: The test set is wrong
+    o7c3350: It's the best possible model
+    o72b673: Underfitting
+    o71d636: The data has no noise
+    obda660: Training error can't be used to choose the model
+    o049890: 'Overfitting: it memorized the training set'
+q14:
+  text: Which are true about pre-pruning and post-pruning?
+  show: 4
+  options:
+    o327d04: Neither changes test error
+    o7f8d38: Pruning increases the number of leaves
+    o041109: Pre-pruning always gives better trees
+    ob77828: Post-pruning never removes nodes
+    odc1871: Post-pruning decides with the whole grown tree in view
+    o1e3eb4: Pre-pruning can stop before a weak split that leads to strong ones
+q15:
+  text: Why use stratified k-fold with 8% winners?
+  show: 4
+  options:
+    o12bf8c: A plain fold could get very few winners by chance
+    oef2088: It's only for regression
+    o923c17: It removes the need for a test set
+    o16bede: It balances the classes to 50/50
+    o99144b: It makes training faster
+    o92a8b4: Each fold keeps about 8% winners
+q16:
+  text: Project 3's grid search reports AUC 0.782 in cross-validation and 0.769 on the test set. Why is the test number lower?
+  show: 4
+  options:
+    o6231c4: The test set was never used for choosing anything
+    o62b48c: Cross-validation is always pessimistic
+    o8d09fa: The best setting was chosen on the CV folds, so its CV score is a little optimistic
+    o503db5: The test set is broken
+    o7cccc4: AUC can't be compared
+    o044750: The model was retrained on the test set
+q17:
+  text: kNN with k = 1 scores AUC 0.637; with k = 45, 0.891. Why?
+  show: 4
+  options:
+    ob16e2d: Larger k always wins for every data set
+    o5abdb2: A larger k averages many neighbours into a smoother score
+    o964f60: k doesn't affect kNN
+    o042721: k = 1 lets one noisy neighbour decide (overfitting)
+    oc408f6: k = 1 is underfitting
+    ob98975: Larger k needs less memory
+q18:
+  text: Why is kNN called a lazy learner?
+  show: 4
+  options:
+    o5ac2c5: It only works on small data
+    o4abf23: It ignores half the data
+    o468a94: It builds a tree first
+    o283b68: Predicting needs a distance to every stored example
+    oba086d: It stores the training data and does the work at prediction time
+    obdae54: It trains slowly
+q19:
+  text: What does the Laplace estimate do in naive Bayes?
+  show: 4
+  options:
+    obd652e: Removes correlated attributes
+    o81b282: Stops one unseen value from wiping out the whole product
+    o2f2667: Makes the classes balanced
+    odfe13b: Adds 1 to each count so no probability is exactly 0
+    oda921a: Replaces the prior with 0.5
+    oc26cd4: Turns continuous attributes into bins
+q20:
+  text: Which statements about naive Bayes are true?
+  show: 4
+  options:
+    of9067b: It assumes attributes are independent in general
+    o5d800d: It can't use continuous attributes
+    of4d92d: It assumes attributes are independent given the class
+    o6c0cab: It needs gradient descent
+    oabc54d: Correlated attributes improve its probabilities
+    o0021e6: It handles missing values by leaving that attribute's factor out
+q21:
+  text: What happens when a perceptron trains on classes that overlap?
+  show: 4
+  options:
+    o98bdbd: It always predicts the majority class
+    o1adb11: It converges faster
+    o6c2d4c: It becomes non-linear
+    od3fa22: It finds the best boundary
+    ob03086: 'It never converges: it keeps flipping between boundaries'
+    o170c2d: It stops at whichever boundary it's on, not the best one
+q22:
+  text: What does a logistic regression weight tell you?
+  show: 4
+  options:
+    oe1e076: 'Its sign: whether the feature pushes towards or away from winning'
+    o12e745: The feature's share of the data
+    o64e18d: The number of examples with that feature
+    o5dbdf2: 'Nothing: logistic regression can''t be explained'
+    o424d67: The probability of the feature
+    odbc96e: How one unit of that feature changes the log-odds of being a winner
+q23:
+  text: What are support vectors?
+  show: 4
+  options:
+    o1e119e: The only points the SVM's boundary depends on
+    o53912e: Points far from the boundary
+    o512673: The features with the largest weights
+    o77dd51: The centroids of each class
+    oc22ab8: The training points on or inside the margin
+    o3cd986: Every training point
+q24:
+  text: What does a large C do in a soft-margin SVM?
+  show: 4
+  options:
+    ofd9ebc: Gives a narrower margin and more risk of overfitting
+    o67c518: Makes it ignore all violations
+    o184501: Makes the margin wider
+    o6f5dc4: Removes the need for a kernel
+    o234cec: Punishes margin violations heavily
+    o36d0b0: Turns the SVM into kNN
+q25:
+  text: Which are true about L1 and L2 regularization?
+  show: 4
+  options:
+    o415578: Regularization lowers training error
+    o02a28e: L2 sets weights to exactly 0
+    o2f126a: L1 sets some weights to exactly 0
+    o1d5680: L1 can't be used with logistic regression
+    o5a5135: Both increase the number of features
+    oc73531: L2 shrinks all weights but rarely to 0
+q26:
+  text: 25 independent classifiers each have error 0.35. What's true of their majority vote?
+  show: 4
+  options:
+    o1ecfb7: Its error is still 0.35
+    ocd8706: Its error is about 0.06
+    o021ecd: It's wrong only when 13 or more are wrong at once
+    oe8c127: Its error is 0.35 × 25
+    od9c3ae: Its error is 0.65
+    o84cfb0: Independence doesn't matter
+q27:
+  text: Bagging mainly reduces..., boosting mainly reduces...
+  show: 4
+  options:
+    oe22bc2: 'Bagging: variance'
+    od299e0: 'Both: noise'
+    o703eec: Neither changes error
+    o441465: 'Boosting: bias'
+    o57d754: 'Boosting: variance'
+    ofb124d: 'Bagging: bias'
+q28:
+  text: In Project 4, why did the linear models tie for first?
+  show: 4
+  options:
+    o6f2533: The ensembles had a bug
+    o33d541: Accuracy was used to rank them
+    o00c069: Linear models are always best
+    oa95bef: A weighted sum captures that, so extra flexibility only adds variance
+    o564f79: 'Hermes'' signals mostly add up: more growth good, more crowding bad'
+    odd8331: The data has no noise
+q29:
+  text: Why do deep sigmoid networks learn slowly in their first layers?
+  show: 4
+  options:
+    o121640: The first layers have no weights
+    ob781d6: ReLU makes it worse
+    o9b9812: Backpropagation multiplies by that slope once per layer
+    o927598: Cross-entropy can't be used
+    o86d285: Sigmoid outputs are too large
+    o302163: The sigmoid's slope is at most 0.25, so gradients shrink layer by layer
+q30:
+  text: What's the output layer's error for sigmoid + cross-entropy?
+  show: 4
+  options:
+    o883f6f: The same form as logistic regression's gradient
+    o1595fc: (p − y) × 0.25
+    o1f3c92: y / p
+    ob2adf4: p − y
+    odd9d23: log(p)
+    o2c4c83: 0 for every example
+q31:
+  text: Which help a big network that memorizes its training data?
+  show: 4
+  options:
+    o3ee3ac: Dropout or early stopping
+    oa4c9a3: L2 weight decay
+    oc65fe3: Sigmoid instead of ReLU
+    o352d7f: Removing the validation set
+    o65d3a8: More hidden layers
+    obe0934: A higher learning rate
+q32:
+  text: Why doesn't the neural network beat logistic regression on Hermes' data?
+  show: 4
+  options:
+    o5a4fb4: 19 well-chosen table features don't need learned features
+    odcdb9b: Networks need categorical data
+    o7a9586: Backpropagation was wrong
+    oa62dfc: Neural networks can't do classification
+    oe3bbd1: The data is too big
+    o3e46f7: The best network ties at about 0.91 AUC with thousands more weights
+q33:
+  text: A model is 95% accurate on data with 8% winners. What do you know?
+  show: 4
+  options:
+    o4e41a1: 'Not much: always saying ''no'' is 92% accurate'
+    o1f8c77: You need precision and recall to judge it
+    o4c6c3c: It finds 95% of winners
+    o84bf10: Its precision is 95%
+    of8c9c6: Its recall is 95%
+    o58df0a: It's an excellent model
+q34:
+  text: Precision 0.95 and recall 0.45. Which are true?
+  show: 4
+  options:
+    o46a5cd: F1 is 0.70
+    o411ab8: Its F1 is above 0.9
+    od27f1c: It misses more than half the winners
+    of2950b: It finds 95% of winners
+    ob97b90: It flags too many duds
+    od9aa57: When it flags a winner, it's almost always right
+q35:
+  text: Why can ROC look good while the user sees many false alarms?
+  show: 4
+  options:
+    ob0ff9c: ROC is only for balanced data
+    o30e424: ROC ignores true positives
+    o264563: A small FPR of a big majority is still many false positives next to few winners
+    o8ab2f0: The false positive rate divides by the huge number of duds
+    oadb296: AUC can't exceed 0.5 with rare classes
+    oe6fb6f: ROC uses accuracy
+q36:
+  text: How should Hermes choose a decision threshold?
+  show: 4
+  options:
+    o392892: The lowest threshold possible
+    o9af6d5: Never by looking at the test set
+    o875119: The threshold with the best test accuracy
+    o927c7c: From costs or an F-measure on cross-validated training scores
+    o8dfb2c: Always 0.5
+    o9a6914: Randomly
+q37:
+  text: What does k-means minimize?
+  show: 4
+  options:
+    occ8761: Each step (assign, move centroids) can only lower it
+    o3eda90: The largest cluster's size
+    ocd0e4f: The sum of squared distances from each point to its cluster's centroid (SSE)
+    oa6a262: The number of clusters
+    o298553: The silhouette
+    oa8893a: The distance between centroids
+q38:
+  text: Why k-means++?
+  show: 4
+  options:
+    od278e1: It makes clusters non-globular
+    o6fd738: It spreads the starting centroids apart
+    o674a09: It needs labels
+    oeba007: It makes bad local minima less likely
+    o21594b: It chooses k automatically
+    o5ccff9: It removes outliers
+q39:
+  text: Which shapes break k-means?
+  show: 4
+  options:
+    o104d8a: Clusters with the same density
+    oe65874: Clusters of very different sizes or densities
+    o8e33b4: Well-separated round clusters
+    o5c3654: Round clusters of equal size
+    oe92ad3: Non-globular shapes like crescents or rings
+    o69fc43: Standardized data
+q40:
+  text: On Hermes' data, single link gave clusters of 1,497, 1, 1 and 1 products. Why?
+  show: 4
+  options:
+    o27ac0d: The leftover singletons are outliers
+    o00974b: Single link always gives equal sizes
+    o40a55d: 'Chaining: near neighbours link everything into one giant cluster'
+    o00f226: k was set wrong
+    oca2d86: Single link is broken
+    o3323bf: The data wasn't standardized
+q41:
+  text: What are DBSCAN's three kinds of points?
+  show: 4
+  options:
+    o346016: Border points (near a core point) and noise points
+    o9566d6: Core points (at least MinPts neighbours within Eps)
+    o665fbf: Centroids
+    o6b3a50: Leaves
+    o51d2bd: Support vectors
+    ob016f9: Medoids
+q42:
+  text: How do you choose DBSCAN's Eps?
+  show: 4
+  options:
+    of90d96: Always use 1.0
+    obd6c9e: Eps doesn't matter
+    oa19b01: Use the number of clusters you want
+    o2ff046: Pick Eps where that curve bends sharply upwards
+    o96ca4c: Use the silhouette of k-means
+    o61c6ae: Plot each point's distance to its k-th nearest neighbour, sorted
+q43:
+  text: A clustering has an average silhouette of 0.14. What does that mean?
+  show: 4
+  options:
+    o5b0028: Perfect clusters
+    o344ad8: Silhouettes can't be below 0.5
+    o2d6ae5: 'Weak structure: many points sit near cluster borders'
+    oed4780: The number of clusters is wrong for sure
+    o25ec1f: The clusters may still be useful for a purpose
+    oab3bdb: Every point is misassigned
+q44:
+  text: Hermes' niches have a purity of 0.47 against product category. What does that show?
+  show: 4
+  options:
+    od8bd33: The clustering failed
+    o3709ab: Categories should be removed from the data
+    o8dcd97: Niches don't follow categories
+    o0ca635: Each niche is one category
+    o29cc98: Purity can't be used without k-means
+    o1f206c: They're about the market (growth, competition, margin), not the shelf
+q45:
+  text: What does the Apriori principle say?
+  show: 4
+  options:
+    o748a71: Support grows as you add items
+    oda64d0: Every superset of an infrequent itemset is infrequent
+    o320800: Rules need lift above 2
+    oe538fc: Every superset of a frequent itemset is frequent
+    o0ca0e7: Confidence is anti-monotone for all rules
+    oe825fa: Every subset of a frequent itemset is frequent
+q46:
+  text: Why find frequent itemsets before building rules?
+  show: 4
+  options:
+    oe201ce: A rare itemset rules out all its rules at once
+    o0cb9f7: Rules don't need support
+    oc70e1c: Every rule from one itemset has that itemset's support
+    of3863d: Confidence is computed first
+    o76af00: Itemsets are slower to count than rules
+    o58047d: It's only a convention
+q47:
+  text: 'Tea → coffee: support 15%, confidence 75%, but 80% of people drink coffee. Which are true?'
+  show: 4
+  options:
+    o5d14b6: Confidence proves tea causes coffee
+    oc99f7e: Support is too low to judge
+    oc8394b: The lift is below 1
+    oe58277: Lift is 1.5
+    oc2980e: It's a strong rule
+    oc256e4: Drinking tea slightly lowers the chance of drinking coffee
+q48:
+  text: Closed vs maximal frequent itemsets?
+  show: 4
+  options:
+    o49e6a5: Maximal itemsets are fewer but lose the supports of their subsets
+    o84f0d5: Neither can be computed from the frequent ones
+    o3271ed: They're the same thing
+    o71dbed: Closed itemsets keep every frequent itemset's support
+    occ2c8b: Closed itemsets ignore support
+    o786105: Maximal itemsets are always more numerous
+q49:
+  text: Project 9's raw top 7 were all winners. Why spread the picks anyway?
+  show: 4
+  options:
+    o05817a: The raw top 7 were mostly duds
+    od145d1: If that niche cools down, every pick fails together
+    odeb4e7: All 7 were bets on one niche and three kinds of product
+    od2550d: Spreading always raises the score
+    o9cfcc8: Niches are required by law
+    od0b478: The model can't rank
+q50:
+  text: Why put margin and return limits in rules instead of trusting the model?
+  show: 4
+  options:
+    o7b1232: It's faster
+    oe74637: Margins don't matter for winners
+    oa9d077: Rules make the model more accurate on paper
+    occ4fa9: Business constraints aren't weighed the way a person weighs them
+    o33242d: A 0.85-score stove with a 26% margin is a bad buy anyway
+    ofd3dcd: The model can't read numbers
+q51:
+  text: What makes a Hermes feature leak?
+  show: 4
+  options:
+    o3c26e0: It's a ratio attribute
+    o1c43b1: It has missing values
+    o82fd91: It contains part of the outcome, like later sales
+    o13546e: It's measured after the decision date
+    o8b7752: It comes from an API
+    o008fa5: It's standardized
+q52:
+  text: How should Hermes be tested once it's real?
+  show: 4
+  options:
+    o9dc983: 'Never: models don''t drift'
+    of5be02: Watch precision at the top of the list over time
+    o276b5d: Test on the training data
+    oe5e3ca: A random split is always enough
+    od6a058: Only training accuracy
+    o59efe3: Train on older months and test on newer ones
+q53:
+  text: Which classifier gave the shortlist's scores, and why?
+  show: 4
+  options:
+    o88743d: Logistic regression
+    o61fc09: The perceptron
+    o0124bf: It tied for the best AUC and gives calibrated, explainable scores
+    od974b7: DBSCAN
+    o331715: A fully grown decision tree
+    oa930fb: kNN with k = 1
+q54:
+  text: What does Project 9 use clustering for?
+  show: 4
+  options:
+    ofe89e7: To predict winners directly
+    o39527e: To cap the picks at 2 per niche
+    o0c0605: To clean the data
+    o3bd37d: To choose the threshold
+    o57d985: To group candidates into market niches
+    oe2b1c4: To find bundles
+q55:
+  text: Which statements about the final list are true?
+  show: 4
+  options:
+    o71febf: It ignores the claims check
+    o72dd5e: It was chosen using the labels
+    o4fe28c: It always has exactly 7 products
+    o4e6d1c: It stops at 6 because nothing else passed the rules with a score of at least 0.3
+    o533608: It includes products with a 26% margin
+    of8ab69: All 6 picks were winners six months later
+q56:
+  text: Where must a person stay in the loop?
+  show: 4
+  options:
+    of14f48: Computing the scores
+    of6c815: 'Nowhere: Hermes is fully automatic'
+    oa60b4d: Standardizing the data
+    o7d9308: Checking whether a product really does what it claims
+    o906b98: Running Apriori
+    oaba967: Deciding before stock is bought

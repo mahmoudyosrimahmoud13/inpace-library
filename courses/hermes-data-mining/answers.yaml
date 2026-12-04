@@ -1,0 +1,280 @@
+q1:
+  right:
+  - o80c74a
+  - o60dcdb
+  why: Ordered values whose gaps aren't known to be equal.
+q2:
+  right:
+  - oe13ac3
+  - o54ef6c
+  why: A true zero, so 'twice as many' means something.
+q3:
+  right:
+  - ofb3be6
+  - o275f2b
+  why: The missingness itself says something (a new product), so keep that information.
+q4:
+  right:
+  - o2cd1f1
+  - o58b6bc
+  why: A price 67 times its type's median is an error, not a product.
+q5:
+  right:
+  - obd73e5
+  - o786c49
+  why: 'Project 2: equal width gave 3,178 / 711 / 93 / 18; equal frequency gave about 1,000 each.'
+q6:
+  right:
+  - o24cb04
+  - odd21ed
+  why: Two orders both lacking a kettlebell aren't similar because of it.
+q7:
+  right:
+  - oee9c00
+  - oa98e1e
+  why: Correlation only measures straight lines; mutual information and the price bands show more.
+q8:
+  right:
+  - o38de9d
+  - of3903f
+  why: Unsupervised, scale-sensitive, and here not very compressible.
+q9:
+  right:
+  - oc988b4
+  - o11f6a9
+  why: Gini = 1 − p² − (1−p)².
+q10:
+  right:
+  - o2b468e
+  - ode044e
+  why: Locally best choices, fast, but not globally optimal.
+q11:
+  right:
+  - o2a8906
+  - o0d6205
+  why: Sorting makes the search O(N log N).
+q12:
+  right:
+  - odc2999
+  - o3aaa4e
+  why: Fast, assumption-free, readable, and limited to rectilinear splits.
+q13:
+  right:
+  - o049890
+  - obda660
+  why: 'Project 3: 194 leaves, 0.00% training error, 11.40% test error.'
+q14:
+  right:
+  - odc1871
+  - o1e3eb4
+  why: Post-pruning is usually better; pre-pruning is cheaper.
+q15:
+  right:
+  - o92a8b4
+  - o12bf8c
+  why: Stratifying keeps the class shares the same in every fold.
+q16:
+  right:
+  - o8d09fa
+  - o6231c4
+  why: Selection makes the winner's score optimistic; the untouched test set is the honest number.
+q17:
+  right:
+  - o042721
+  - o5abdb2
+  why: 'Choose k by cross-validation: too small overfits, too large underfits.'
+q18:
+  right:
+  - oba086d
+  - o283b68
+  why: Eager learners like trees do the work while training.
+q19:
+  right:
+  - odfe13b
+  - o81b282
+  why: (n_c + 1) / (n + k).
+q20:
+  right:
+  - of4d92d
+  - o0021e6
+  why: Conditional independence, simple counting, graceful with missing values.
+q21:
+  right:
+  - ob03086
+  - o170c2d
+  why: Convergence is guaranteed only for linearly separable data.
+q22:
+  right:
+  - odbc96e
+  - oe1e076
+  why: z = log(p / (1 − p)) is a weighted sum.
+q23:
+  right:
+  - oc22ab8
+  - o1e119e
+  why: Remove every other point and the SVM doesn't change.
+q24:
+  right:
+  - o234cec
+  - ofd9ebc
+  why: C trades margin width against training errors.
+q25:
+  right:
+  - o2f126a
+  - oc73531
+  why: 'Project 4: L1 zeroed 10 of 19 weights; L2 none.'
+q26:
+  right:
+  - ocd8706
+  - o021ecd
+  why: If they were identical, the error would stay 0.35.
+q27:
+  right:
+  - oe22bc2
+  - o441465
+  why: Averaging unstable models vs building a strong model from weak ones.
+q28:
+  right:
+  - o564f79
+  - oa95bef
+  why: Measure; don't assume the complex model wins.
+q29:
+  right:
+  - o302163
+  - o9b9812
+  why: The vanishing gradient; Project 5 shows 7.5x smaller first-layer gradients.
+q30:
+  right:
+  - ob2adf4
+  - o883f6f
+  why: The sigmoid's slope cancels out.
+q31:
+  right:
+  - oa4c9a3
+  - o3ee3ac
+  why: 'Project 5: L2 alpha 1.0 took test AUC from 0.842 to 0.913.'
+q32:
+  right:
+  - o5a4fb4
+  - o3e46f7
+  why: Deep learning shines on raw data like images and text.
+q33:
+  right:
+  - o4e41a1
+  - o1f8c77
+  why: Accuracy is dominated by the majority class.
+q34:
+  right:
+  - od9aa57
+  - od27f1c
+  why: F1 = 2·0.95·0.45/1.40 ≈ 0.61.
+q35:
+  right:
+  - o8ab2f0
+  - o264563
+  why: PR curves show what the user sees.
+q36:
+  right:
+  - o927c7c
+  - o9af6d5
+  why: 'Project 6: 0.34 chosen on training scores gave the best test F1.'
+q37:
+  right:
+  - ocd0e4f
+  - occ8761
+  why: It converges to a local minimum of SSE.
+q38:
+  right:
+  - o6fd738
+  - oeba007
+  why: Each new centre is chosen far from the existing ones.
+q39:
+  right:
+  - oe65874
+  - oe92ad3
+  why: It assumes round, similar clusters.
+q40:
+  right:
+  - o40a55d
+  - o27ac0d
+  why: MIN distance follows chains of close points.
+q41:
+  right:
+  - o9566d6
+  - o346016
+  why: Noise points belong to no cluster.
+q42:
+  right:
+  - o61c6ae
+  - o2ff046
+  why: k = MinPts.
+q43:
+  right:
+  - o2d6ae5
+  - o25ec1f
+  why: Hermes' niche 2 still holds 18% winners.
+q44:
+  right:
+  - o8dcd97
+  - o1f206c
+  why: Barely above the 0.40 of the biggest category.
+q45:
+  right:
+  - oe825fa
+  - oda64d0
+  why: Support is anti-monotone.
+q46:
+  right:
+  - oc70e1c
+  - oe201ce
+  why: Support pruning does most of the work.
+q47:
+  right:
+  - oc8394b
+  - oc256e4
+  why: Lift = 0.75 / 0.80 ≈ 0.94.
+q48:
+  right:
+  - o71dbed
+  - o49e6a5
+  why: 'Project 8: 155 frequent, 123 closed, 55 maximal.'
+q49:
+  right:
+  - odeb4e7
+  - od145d1
+  why: Diversification trades a little score for less risk.
+q50:
+  right:
+  - occ4fa9
+  - o33242d
+  why: Hard limits belong in rules.
+q51:
+  right:
+  - o13546e
+  - o82fd91
+  why: Freeze features on the day of the decision.
+q52:
+  right:
+  - o59efe3
+  - of5be02
+  why: Markets drift; test the way you'll use it.
+q53:
+  right:
+  - o88743d
+  - o0124bf
+  why: Simple, measured, explainable.
+q54:
+  right:
+  - o57d985
+  - o39527e
+  why: Niches spread the bets.
+q55:
+  right:
+  - o4e6d1c
+  - of8ab69
+  why: Better a short list than a weak pick.
+q56:
+  right:
+  - o7d9308
+  - oaba967
+  why: Hermes prepares the evidence; a person decides.

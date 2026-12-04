@@ -1,0 +1,22 @@
+<svg viewBox="0 0 520 560" width="520" height="560">
+<defs><filter id="s"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0b1f1a" flood-opacity=".35"/></filter></defs>
+<g filter="url(#s)"><rect x="30" y="30" width="460" height="270" rx="22" fill="#fdf6e9"/></g>
+<g opacity=".8">
+<g fill="#2f6a5c"><circle cx="95" cy="110" r="7"/><circle cx="120" cy="90" r="7"/><circle cx="135" cy="125" r="7"/><circle cx="160" cy="100" r="7"/><circle cx="110" cy="145" r="7"/><circle cx="150" cy="150" r="7"/><circle cx="85" cy="170" r="7"/></g>
+<g fill="#7a8f86"><circle cx="260" cy="230" r="7"/><circle cx="290" cy="250" r="7"/><circle cx="240" cy="255" r="7"/><circle cx="275" cy="210" r="7"/><circle cx="310" cy="225" r="7"/><circle cx="225" cy="225" r="7"/><circle cx="300" cy="270" r="7"/><circle cx="255" cy="275" r="7"/></g>
+<g fill="#c9b27a"><circle cx="390" cy="95" r="7"/><circle cx="420" cy="120" r="7"/><circle cx="440" cy="85" r="7"/><circle cx="405" cy="150" r="7"/><circle cx="450" cy="140" r="7"/></g>
+</g>
+<g fill="none" stroke="#1f3d36" stroke-width="2.5" stroke-dasharray="6 6">
+<ellipse cx="123" cy="128" rx="62" ry="58"/><ellipse cx="268" cy="243" rx="70" ry="50"/><ellipse cx="420" cy="117" rx="52" ry="50"/>
+</g>
+<g fill="#e07a3f" stroke="#1f3d36" stroke-width="3"><circle cx="160" cy="100" r="11"/><circle cx="135" cy="125" r="11"/><circle cx="440" cy="85" r="11"/><circle cx="310" cy="225" r="11"/></g>
+<text x="60" y="280" font-family="JBM" font-size="16" fill="#1f3d36" font-weight="700">niches + picks</text>
+<g filter="url(#s)"><rect x="30" y="330" width="460" height="200" rx="22" fill="#fdf6e9"/></g>
+<g font-family="JBM" font-size="19" fill="#1f3d36">
+<text x="62" y="378" font-weight="700">1 gaiters</text><text x="458" y="378" text-anchor="end">0.98</text>
+<text x="62" y="416" font-weight="700">2 camping stove</text><text x="458" y="416" text-anchor="end">0.93</text>
+<text x="62" y="454" font-weight="700">3 daypack</text><text x="458" y="454" text-anchor="end">0.61</text>
+<text x="62" y="500" font-size="16" fill="#e07a3f" font-weight="700">stove + fuel canister · lift 11.5</text>
+</g>
+<path d="M62 392 H458 M62 430 H458 M62 468 H458" stroke="#1f3d36" stroke-width="1.5" opacity=".25"/>
+</svg>
